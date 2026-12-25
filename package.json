@@ -9,9 +9,15 @@
   },
   "type": "module",
   "bin": {
-    "nodeartisan": "./dist/index.js"
+    "nodeartisan": "dist/index.js"
   },
   "scripts": {
-    "build": "tsc"
-  }
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "name": "@basudev-pokharel/nodeartisan",
+  "files": [
+    "dist"
+  ],
+  "version": "0.1.0"
 }

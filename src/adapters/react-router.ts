@@ -9,11 +9,29 @@ const join = (parent: string, child = '') =>
     ? child
     : '/' + [parent, child].join('/').split('/').filter(Boolean).join('/');
 
-const componentName = (v: any): string =>
-  v?.type === 'JSXExpressionContainer' ? componentName(v.expression)
-  : v?.type === 'JSXElement' ? v.openingElement.name.name
-  : v?.type === 'Identifier' ? v.name
-  : '-';
+const componentName = (v: any): string => {
+  if (v?.type === 'JSXExpressionContainer') return componentName(v.expression);
+  if (v?.type === 'Identifier') return v.name;
+  if (v?.type !== 'JSXElement') return '-';
+  const child = v.children.find((c: any) => c.type === 'JSXElement');
+  return child ? componentName(child) : v.openingElement.name.name;
+};
+
+const pathText = (v: any): string | undefined => {
+  if (!v) return undefined;
+  if (v.type === 'StringLiteral') return v.value;
+  if (v.type === 'JSXExpressionContainer') return pathText(v.expression);
+  if (v.type === 'TemplateLiteral') {
+    return v.quasis
+      .map((q: any, i: number) => {
+        const e = v.expressions[i];
+        const name = e?.name ?? e?.property?.name ?? 'value';
+        return q.value.raw + (e ? `{${name}}` : '');
+      })
+      .join('');
+  }
+  return `{${v.name ?? v.property?.name ?? 'value'}}`;
+};
 
 function walk(node: any, prefix: string, file: string, routes: Route[]) {
   if (!node || typeof node !== 'object') return;
@@ -40,7 +58,7 @@ function walk(node: any, prefix: string, file: string, routes: Route[]) {
   }
 
   if (props) {
-    const own = props.path?.value;
+    const own = pathText(props.path);
     if (typeof own === 'string' || props.index) {
       const full = join(prefix, own);
       routes.push({
