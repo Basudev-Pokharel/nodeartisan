@@ -19,5 +19,23 @@
   "files": [
     "dist"
   ],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Basudev-Pokharel/nodeartisan.git"
+  },
+  "homepage": "https://github.com/Basudev-Pokharel/nodeartisan#readme",
+  "bugs": {
+    "url": "https://github.com/Basudev-Pokharel/nodeartisan/issues"
+  },
+  "description": "CLI to list all React Router routes in your React project",
+  "keywords": [
+    "react",
+    "react-router",
+    "routes",
+    "route-list",
+    "list-routes",
+    "cli",
+    "artisan"
+  ]
 }

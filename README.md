@@ -17,3 +17,11 @@ https://www.npmjs.com/package/@basudev-pokharel/nodeartisan
 ```
 https://www.npmjs.com/package/@basudev-pokharel/nodeartisan
 ```
+
+## Supported
+- `<Route>` elements
+- `createBrowserRouter` and `useRoutes` with inline objects
+
+## Not supported yet
+- Child routes imported from other files lose the parent prefix
+- `routes.ts` helpers and TanStack Router
